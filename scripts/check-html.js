@@ -15,8 +15,8 @@ for (const source of scripts) new Function(source);
 for (const source of landingScripts) new Function(source);
 if (!html.includes('vendor/pdf-lib/pdf-lib.min.js')) throw new Error('Pinned pdf-lib asset is missing from TERA.html');
 if (!html.includes('vendor/pdfjs/pdf.min.mjs')) throw new Error('Pinned pdf.js asset is missing from TERA.html');
-if (!html.includes("const PDFJS_VERSION = '4.2.67'") ||
-    !html.includes("const PDFJS_CACHE_GENERATION = '4.2.67-tera-20260814'")) {
+if (!html.includes("const PDFJS_VERSION = '4.10.38'") ||
+    !html.includes("const PDFJS_CACHE_GENERATION = '4.10.38-tera-20261128'")) {
   throw new Error('Matching versioned PDF.js API/worker URLs are missing from TERA.html');
 }
 if (!html.includes('pdf.min.mjs?v=${PDFJS_CACHE_GENERATION}') ||

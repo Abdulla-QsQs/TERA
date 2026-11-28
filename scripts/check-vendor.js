@@ -3,8 +3,8 @@ const fs = require('node:fs');
 
 const expected = new Map([
   ['vendor/pdf-lib/pdf-lib.min.js', '0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f'],
-  ['vendor/pdfjs/pdf.min.mjs', '410b149eae133506e6c3f2764e95d5d444fa706bbc450d6e63060ea7605c707d'],
-  ['vendor/pdfjs/pdf.worker.min.mjs', '094d2c8f779f6bc19d81bca80711748a63b4a95ffa79a5b67f9fcc6cd8c85e3b'],
+  ['vendor/pdfjs/pdf.min.mjs', '44ec6f011027ee77791386b66c14876a5fc29e20bf0433c07c6726fff7212b72'],
+  ['vendor/pdfjs/pdf.worker.min.mjs', 'bd88805178a26c729db8c0107a5b630cb900ec070f4d8c7529a3e45530afd41d'],
 ]);
 
 for (const [file, wanted] of expected) {
@@ -16,7 +16,7 @@ for (const [file, wanted] of expected) {
 const pdfVersion = require('pdfjs-dist/package.json').version;
 const pdfEngine = fs.readFileSync('vendor/pdfjs/pdf.min.mjs', 'utf8');
 const pdfWorker = fs.readFileSync('vendor/pdfjs/pdf.worker.min.mjs', 'utf8');
-if (pdfVersion !== '4.2.67' || !pdfEngine.includes(`apiVersion:"${pdfVersion}"`) || !pdfWorker.includes(`c="${pdfVersion}"`)) {
+if (pdfVersion !== '4.10.38' || !pdfEngine.includes(`apiVersion:"${pdfVersion}"`) || !pdfWorker.includes(`c="${pdfVersion}"`)) {
   throw new Error(`PDF.js API/worker version pairing is invalid (package ${pdfVersion})`);
 }
 

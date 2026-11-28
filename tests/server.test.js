@@ -66,7 +66,7 @@ test('runtime assets are self-hosted with safe content types', async () => {
   assert.match(pdfEngine.headers.get('content-type'), /^text\/javascript/);
   assert.match(worker.headers.get('content-type'), /^text\/javascript/);
   const compilerHtml = await html.text();
-  assert.match(compilerHtml, /PDFJS_CACHE_GENERATION = '4\.2\.67-tera-20260814'/);
+  assert.match(compilerHtml, /PDFJS_CACHE_GENERATION = '4\.10\.38-tera-20261128'/);
   assert.match(compilerHtml, /pdf\.min\.mjs\?v=\$\{PDFJS_CACHE_GENERATION\}/);
   assert.match(compilerHtml, /pdf\.worker\.min\.mjs\?v=\$\{PDFJS_CACHE_GENERATION\}/);
   assert.equal(photo.headers.get('content-type'), 'image/jpeg');
