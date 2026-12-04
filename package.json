@@ -33,6 +33,6 @@
     "pdfjs-dist": "4.10.38"
   },
   "devDependencies": {
-    "esbuild": "0.25.9"
+    "esbuild": "0.28.2"
   }
 }
